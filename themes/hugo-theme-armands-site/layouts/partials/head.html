@@ -5,12 +5,12 @@
 <meta name="robots" content="index, follow"/>
 <meta name="referrer" content="always"/>
 <meta name="theme-color" content="#000000"/>
-<meta property="og:title" content="Armand Viktor Bozsik"/>
+<meta property="og:title" content="{{ .Site.Title }}"/>
 <meta property="og:description" content="{{ .Description }}"/>
 <meta property="og:image" content="https://armands.site/assets/images/main.jpg">
 <meta property="og:url" content="{{ .Permalink }}"/>
-<meta name="twitter:title" content="Armand Viktor Bozsik">
-<meta name="twitter:description" content="Armand Viktor Bozsik"/>
+<meta name="twitter:title" content="{{ .Site.Title }}">
+<meta name="twitter:description" content="{{ .Site.Title }}"/>
 <meta name="twitter:image" content="https://armands.site/assets/images/main.jpg"/>
 <meta name="twitter:site" content="@bozsikarmand">
 <meta name="twitter:creator" content="@bozsikarmand">
@@ -31,7 +31,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Armand Viktor Bozsik",
+  "name": "{{ .Site.Title }}",
   "url": "https://armands.site/",
   "sameAs": [
     "https://github.com/bozsikarmand",
