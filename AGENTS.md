@@ -53,7 +53,7 @@ színt vagy viselkedést változtatsz, az mind az 5 oldalon egyszerre érvényes
 
 ## 5. Tesztelés
 
-- Build: `/tmp/opencode/hugo` (v0.147.7 extended — az élő CF-builddel azonos, a blog CSS-fingerprintje így egyezik). Lokális:
+- Build: `hugo` (mindig a legújabb extended + Dart Sass: lokálisan `~/.local/bin/hugo-update`, CF-buildben `scripts/with-latest-hugo.sh`). Lokális:
   `hugo --destination /tmp/opencode/<név>` + `python3 -m http.server <port>`.
   CV-nél kötelező `--baseURL http://localhost:<port>` (fingerprinted CSS).
 - Paritás: localStorage `theme` = `dark`/`monolight` per origin beállítandó;
@@ -84,5 +84,5 @@ méretenként (390/768/1280/1920) és témánként (dark/monolight). A baseline 
 - Baseline rögzítése szándékos megjelenés-változás után:
   `node visual/runner.mjs --update` (mindig nézd meg a diffet commit előtt!).
 - Ellenőrzés: `node visual/runner.mjs`.
-- A futtató a helyi Hugót (`/tmp/opencode/hugo`) és a helyi Chromiumot használja
+- A futtató a PATH-on lévő Hugót (`hugo`) és a helyi Chromiumot használja
   (a config `chromiumPath`-ja); CI-ban a `CHROMIUM_PATH` env-felülírható.

@@ -1,5 +1,5 @@
 {
-  "hugo": "/tmp/opencode/hugo",
+  "hugo": "hugo",
   "hugoArgs": [
     "--destination",
     "public-visual",

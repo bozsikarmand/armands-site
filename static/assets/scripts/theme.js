@@ -10,7 +10,6 @@
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.backgroundColor = theme === 'monolight' ? '#f8f5ef' : '#2d2a2e';
     localStorage.setItem('theme', theme);
-    toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
     toggle.setAttribute('aria-pressed', theme === 'monolight' ? 'true' : 'false');
   }
   toggle.addEventListener('click', function () {
