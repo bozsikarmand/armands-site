@@ -5,7 +5,7 @@ nav_blog = "Blog"
 nav_projects = "Projektek"
 nav_contact = "Kapcsolat"
 greeting = "Üdvözöllek, Bozsik Armand Viktor vagyok"
-tagline = "Oracle APEX-ben és PL/SQL-ben ERP-rendszereket építek, mellette homelabot üzemeltetek."
+tagline = "ERP-rendszereket építek Oracle APEX-ben."
 bio = """Szoftverfejlesztő vagyok 5+ év tapasztalattal vállalati rendszerek (ERP, MES) építésében – Oracle APEX, PL/SQL, Java és C# technológiákkal.
 Fontosnak tartom a tiszta architektúrát és a rendszerbiztonságot, nap mint nap AI-asszisztált fejlesztőeszközökkel dolgozom.
 Nézd meg az <a href=\"https://armands.cv\">önéletrajzomat</a>, a GitLab munkáimat, vagy írj bátran a fenti űrlapon!"""
