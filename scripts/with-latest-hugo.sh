@@ -17,6 +17,12 @@ tar xzf "$T/$F" -C "$T" hugo
 SV=$(latest sass/dart-sass); [ -n "$SV" ] || { echo "Dart Sass verzió lekérése sikertelen" >&2; exit 1; }
 $C "https://github.com/sass/dart-sass/releases/download/$SV/dart-sass-$SV-linux-x64.tar.gz" | tar xz -C "$T"
 
+# A közös UI-komponens (themes/armands-ui) git submodule: ha a build-környezet
+# nem húzta be, itt pótoljuk (különben a Hugo nem találja a témát).
+if [ -f .gitmodules ] && [ ! -e themes/armands-ui/theme.toml ]; then
+  git submodule update --init --recursive
+fi
+
 export PATH="$T:$T/dart-sass:$PATH"
 echo "hugo $("$T/hugo" version | cut -d' ' -f2), sass $(sass --version)"
 if [ "$#" -gt 0 ]; then exec "$@"; fi

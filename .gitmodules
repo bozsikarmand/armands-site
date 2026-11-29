@@ -1,0 +1,3 @@
+[submodule "themes/armands-ui"]
+	path = themes/armands-ui
+	url = https://gitlab.com/bozsikarmand/armands-ui.git

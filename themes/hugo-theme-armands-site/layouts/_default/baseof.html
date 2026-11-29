@@ -20,15 +20,15 @@
       {{ end }}
     </div>
     <main class="content" id="site-content">
-      {{ partial "nav.html" . }}
+      {{ partial "armands-ui/nav.html" . }}
       <div class="center">
         {{ block "main" . }}{{ end }}
         {{/* A contact oldalon a lényeg az űrlap – a social lista és a lábléc
              ismétlődés, a kompakt oldalhoz kihagyjuk (különben görgetni kell).
              A scriptek (téma-, nyelvváltó) minden oldalon kellenek! */}}
         {{ if ne .Type "contact" }}
-        {{ partial "social.html" . }}
-        {{ partial "footer.html" . }}
+        {{ partial "armands-ui/social.html" . }}
+        {{ partial "armands-ui/footer.html" . }}
         {{ else }}
         {{ partial "scripts.html" . }}
         {{ end }}
