@@ -14,11 +14,11 @@
     <div class="au-topbar__tools">
       <span class="lang-switch au-lang" data-lang-switch>
         <button type="button" class="au-lang__btn" data-lang-switch-btn aria-expanded="false"
-                aria-label="{{ i18n "ui.selectLanguage" }}" title="{{ i18n "ui.selectLanguage" }}">🌐</button>
+                aria-label="{{ i18n "ui.selectLanguage" }}" title="{{ i18n "ui.selectLanguage" }}">{{ partial "icon.html" "globe" }}</button>
         <span class="au-lang__menu">
           {{ $pageLang := .Lang }}
-          {{ range .Site.Languages }}
-            {{ $lang := .Lang }}
+          {{ range hugo.Sites }}
+            {{ $lang := .Language.Lang }}
             {{ $flag := "gb" }}{{ if eq $lang "hu" }}{{ $flag = "hu" }}{{ end }}
             {{ $url := printf "/%s/" $lang }}
             {{ range $.Page.AllTranslations }}
@@ -27,16 +27,16 @@
             <a href="{{ $url }}" hreflang="{{ $lang }}" lang="{{ $lang }}"
                class="au-lang__item{{ if eq $lang $pageLang }} is-active{{ end }}">
               <img src="/assets/flags/{{ $flag }}.svg" alt="" width="18" height="13" loading="lazy">
-              <span>{{ .LanguageName }}</span>
+              <span>{{ .Language.Label }}</span>
             </a>
           {{ end }}
         </span>
       </span>
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="{{ i18n "ui.themeToggle" }}">☀️</button>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="{{ i18n "ui.themeToggle" }}"><span class="icon-sun">{{ partial "icon.html" "sun-light" }}</span><span class="icon-moon">{{ partial "icon.html" "half-moon" }}</span></button>
     </div>
   </div>
   <button type="button" id="menu-toggle" class="menu-fab au-menu-fab" aria-expanded="false" aria-controls="site-topbar"
-        aria-label="{{ i18n "ui.menuOpen" }}">☰</button>
+        aria-label="{{ i18n "ui.menuOpen" }}"><span class="icon-menu">{{ partial "icon.html" "menu" }}</span><span class="icon-close">{{ partial "icon.html" "xmark" }}</span></button>
 
 </nav>
 <div class="menu-backdrop au-menu-backdrop" id="menu-backdrop" hidden></div>

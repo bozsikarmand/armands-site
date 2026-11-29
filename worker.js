@@ -166,7 +166,7 @@ async function handleContact(request, env, origin) {
     '',
     message,
     '',
-    `— ${host} /api/contact`,
+    `${host} /api/contact`,
   ].join('\n');
 
   try {
@@ -201,7 +201,7 @@ function notFoundResponse(request) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Armand Viktor Bozsik</title>
+<title>404 · Armand Viktor Bozsik</title>
 <style>
   body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
          background:#2d2a2e; color:#f8f5ef; font-family:'Montserrat',sans-serif; text-align:center; }

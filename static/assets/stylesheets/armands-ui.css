@@ -299,7 +299,7 @@
 
 /* ---- v0.5 (2026-11-14) ---- */
 
-/* Nyelvválasztó legördülő (🌐 gomb + menü).
+/* Nyelvválasztó legördülő (földgömb-gomb + menü).
    A JS data-attribute-okon (data-lang-switch*) és az .is-open állapoton megy –
    az osztálynevek szabadon változhatnak. A blog zzo themify-menüje szándékosan
    külön marad (fork dizájnrendszer). */
@@ -778,3 +778,15 @@
 /* A küldőgomb ne tapadjon az utolsó mezőhöz: a mező és a gomb közé
    (invisible) Turnstile-widget is kerülhet – general sibling a ~. */
 .au-field ~ button.au-pill { margin-top: var(--au-space-3); }
+
+/* ---- v1.8 (2026-11-29) ---- */
+
+/* Emoji helyett Iconoir ikonok (.au-icon) a téma-, nyelv- és menügombon.
+   A váltás tisztán CSS-ből megy (html[data-theme], aria-expanded). */
+.theme-toggle, .au-lang__btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.theme-toggle .icon-moon { display: none; }
+html[data-theme="monolight"] .theme-toggle .icon-sun { display: none; }
+html[data-theme="monolight"] .theme-toggle .icon-moon { display: inline-flex; }
+.au-menu-fab .icon-close { display: none; }
+.au-menu-fab[aria-expanded="true"] .icon-menu { display: none; }
+.au-menu-fab[aria-expanded="true"] .icon-close { display: inline-flex; }

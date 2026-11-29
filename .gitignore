@@ -5,3 +5,4 @@ public-visual/
 node_modules/
 visual/baseline/
 visual/actual/
+.tools/

@@ -1,13 +1,13 @@
 [en]
   title = "Armand Viktor Bozsik"
-  languageName = "English"
+  label = "English"
   weight = 1
   languagedir = "ltr"
   contentdir = "content/en"
 
 [hu]
   title = "Bozsik Armand Viktor"
-  languageName = "Magyar"
+  label = "Magyar"
   weight = 2
   languagedir = "ltr"
   contentdir = "content/hu"

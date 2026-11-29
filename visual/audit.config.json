@@ -1,5 +1,5 @@
 {
-  "hugo": "/tmp/opencode/hugo",
+  "hugo": "hugo",
   "hugoArgs": ["--destination", "public-visual", "--baseURL", "http://127.0.0.1:8792"],
   "serveDir": "public-visual",
   "chromiumPath": "/home/abozsik/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
