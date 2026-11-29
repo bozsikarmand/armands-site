@@ -1,19 +1,38 @@
 # AGENTS.md — Az armands ökoszisztéma működési szabályai
 
 5 Hugo-oldal (armands.dev, armands.site, armands.cv, armands.blog,
-armands-labs) + egy közös
-dizájnrendszer-réteg (`armands-ui`). A réteg a single-source: ha komponenst,
-színt vagy viselkedést változtatsz, az mind az 5 oldalon egyszerre érvényesül.
+armands-labs) + egy közös UI-komponens (`armands-ui`, külön git repó). Az
+`armands-ui` a single-source: ha komponenst, színt vagy viselkedést
+változtatsz, az mind az 5 oldalon érvényesül (submodule-frissítés után).
 
-## 1. A réteg (`armands-ui`, v1.2.2)
+## 1. A közös UI (`armands-ui` repó, git submodule)
 
-- **Fájlok**: dev/site/labs `static/assets/stylesheets/armands-ui.css`; CV
-  `themes/hugo-theme-cv/assets/sass/_armands-ui.scss`; blog-theme
-  `assets/sass/_armands-ui.scss` + vendored másolat az
-  `armands-blog/themes/armands-blog/assets/sass/_` alatt.
-- **Szinkron**: „1 szerkesztés + 4 másolás + 5 push” — nem npm, nem submodule.
-  Minden módosításnál a fájl nevében/verzió-kommentjében (pl. `v1.2.2`) tartasd
-  nyilván, hogy az eltérések azonnal látszanak (`grep "v1\.2" <fájl>`).
+- **Forrás**: https://gitlab.com/bozsikarmand/armands-ui (lokálisan
+  `~/Projects/armands-ui`), Hugo téma-komponens; minden oldal-repóban git
+  submodule a `themes/armands-ui` alatt. Tartalma: a dizájnréteg
+  (`static/assets/stylesheets/armands-ui.css` — **egyetlen fájl**), a közös JS
+  (`theme-init`, `theme`, `lang-switch`, `year`, `to-top`, `lang-redirect`),
+  zászlók, faviconok, fontok, az Iconoir SVG-k (`assets/icons/`), az
+  `icon.html` partial és a közös `armands-ui/{nav,footer,social,lang-switch,scripts}.html`
+  partialok + alap i18n. Részletek: az armands-ui `README.md`-je.
+- **Bekötés**: dev/labs/site `theme = ["<oldal-téma>", "armands-ui"]` (az
+  oldal-téma elöl → felülírhat); a réteg sima CSS-ként a
+  `/assets/stylesheets/armands-ui.css` alól (`main.css` `@import`). CV és blog:
+  `[[module.imports]]` szűkített mountokkal (réteg → `assets/sass/armands-ui.css`,
+  ikonok + `icon.html`, zászlók); Sass-ból `meta.load-css("armands-ui")` (CV),
+  ill. `@use 'armands-ui'` (blog-theme).
+- **Szinkron**: „1 szerkesztés az armands-ui-ban + push, majd oldalanként
+  `git submodule update --remote themes/armands-ui` + commit (mutató)”. Az
+  oldal-repókban NE legyen másolat a rétegből, a közös JS-ből, ikonokból,
+  zászlókból, fontokból. A réteg fejlécében továbbra is verziótörténet
+  (`vX.Y (dátum) – …`). Klónozás után: `git submodule update --init`; a
+  CF-build (`scripts/with-latest-hugo.sh`) ezt magától pótolja.
+- **Közös nav/lábléc** (dev/labs/site): menüpontok a `config/_default/menus.toml`
+  `[[main]]`/`[[footer]]` bejegyzéseiből (`name` = i18n kulcs, `url` "/…" →
+  nyelvi előtag, `params.icon` = Iconoir), egyebek a
+  `[params.armandsUI]` alatt (`brand`, `markActive`, `footer.wrap/owner/credit/scripts`,
+  `social.heading`). Oldal-specifikus markup helyett paramétert vegyél fel az
+  armands-ui partialjaiba.
 - **Szerződés**: a réteg definiálja a szerkezeti tokeneket (távolság, radius,
   fluid skála `--au-fs-*`) és a teljes szín-palettát (v0.9 óta sötét+világos is).
   Az oldalak NE írják felül a szerződéses tokeneket; csak oldalextra tokenek
@@ -37,7 +56,9 @@ színt vagy viselkedést változtatsz, az mind az 5 oldalon egyszerre érvényes
 
 - Nem-brand ikon: Iconoir SVG, inline partial-lal
   (`{{ partial "icon.html" "home" }}`), a réteg `.au-icon` konvenciójával
-  (currentColor, 1.05em).
+  (currentColor, 1.05em). Az SVG-k és a partial az armands-ui-ban élnek
+  (`assets/icons/`, `layouts/partials/icon.html`); új ikon oda kerül, azonos
+  név = azonos tartalom minden oldalon.
 - **Brand ikonok** (GitLab, Twitter, Facebook, Instagram, LinkedIn, YouTube,
   Reddit, Keybase, Microsoft, Dribbble): az Iconoir licenc kizárja őket →
   FontAwesome Brands (`fab`) marad. Ne kerüljön be új `fas` ikon.
@@ -67,10 +88,14 @@ színt vagy viselkedést változtatsz, az mind az 5 oldalon egyszerre érvényes
   injekciója miatt a bp élőn 92 lehet — az nem a mi kódunk.
 - A blog workflow: blog-theme (origin main) commit → vendored másolás a
   blog repó `themes/armands-blog/` alá → „Sync theme" commit (gitlab master).
+  A réteg/ikonok/`icon.html`/zászlók NEM a blog-témában vannak, hanem az
+  armands-ui-ban; a blog-theme exampleSite-ja `--themesDir ../..`-val az
+  egymás mellett álló `armands-blog-theme` + `armands-ui` repókra épül.
 
 ## 6. Szándékosan külön (ne egységesítsd)
 
-- Blog zzo-témájának szerkezete és menüje; a CV hero-középre igazítása és
+- Blog zzo-témájának szerkezete és menüje; a CV fejléce/lábléce (nem az
+  armands-ui nav/footer partialjai), hero-középre igazítása és
   print-CSS-je; a neumann/bar archívumok.
 - Homelab-infrastruktúra: nincs beépítve az oldalakba.
 

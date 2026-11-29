@@ -9,7 +9,7 @@ Hugo personal landing site for armands.site (EN default, in subdir), deployed as
 ## Architecture
 - `config/_default/`; theme `themes/hugo-theme-armands-site/`; `content/`; `static/`; `licenses/` + `LICENSES.md` for third-party libs.
 - `worker.js` handles 404 (Accept-Language based); assets served from `public/`.
-- Design layer `static/assets/stylesheets/armands-ui.css` is a copy shared with the other 4 sites (edit once, copy to the rest).
+- Shared UI (design layer `armands-ui.css`, shared JS, Iconoir icons + `icon.html`, flags, favicons, fonts, nav/footer/social partials) comes from the `armands-ui` git submodule at `themes/armands-ui` (`theme = [site theme, "armands-ui"]`); edit it in the armands-ui repo, then `git submodule update --remote themes/armands-ui` and commit the pointer. Nav/footer are driven by `config/_default/menus.toml` + `[params.armandsUI]`. After cloning: `git submodule update --init`.
 
 ## Gotchas
 - CSP `script-src 'self'`: no inline JS. Width `100%`, never `100vw` (see `.sp-landing`).

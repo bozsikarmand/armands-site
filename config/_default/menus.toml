@@ -1,0 +1,54 @@
+# armands-ui közös nav (partial "armands-ui/nav.html") és lábléc menüje.
+# name = i18n kulcs; url "/…" → nyelvi előtaggal; params.icon = Iconoir ikon.
+
+[[main]]
+  name = "ui.nav_home"
+  url = "/"
+  weight = 10
+  params.icon = "home"
+[[main]]
+  name = "ui.nav_blog"
+  url = "https://armands.blog"
+  weight = 20
+  params.icon = "notes"
+[[main]]
+  name = "ui.nav_projects"
+  url = "https://armands.dev"
+  weight = 30
+  params.icon = "folder"
+[[main]]
+  name = "ui.nav_cv"
+  url = "https://armands.cv"
+  weight = 40
+  params.icon = "page"
+[[main]]
+  name = "ui.nav_labs"
+  url = "https://labs.armands.dev"
+  weight = 50
+  params.icon = "flask"
+[[main]]
+  name = "ui.nav_uses"
+  url = "/uses/"
+  weight = 60
+  params.icon = "tools"
+[[main]]
+  name = "ui.nav_now"
+  url = "/now/"
+  weight = 70
+  params.icon = "bell"
+[[main]]
+  name = "ui.nav_contact"
+  url = "/modules/contact/"
+  weight = 80
+  params.icon = "mail"
+
+[[footer]]
+  name = "ui.privacy"
+  url = "/privacy-policy/"
+  weight = 10
+  params.icon = "privacy-policy"
+[[footer]]
+  name = "ui.cookies"
+  url = "/cookie-policy/"
+  weight = 20
+  params.icon = "cookie"

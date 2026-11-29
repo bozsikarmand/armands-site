@@ -1,6 +1,6 @@
 baseURL = "https://armands.site/"
 title = "Armand Viktor Bozsik"
-theme = ["hugo-theme-armands-site"]
+theme = ["hugo-theme-armands-site", "armands-ui"]
 
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
@@ -11,3 +11,14 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 [outputs]
   home = ["HTML"]
   page = ["HTML"]
+
+# armands-ui közös nav/lábléc/social (themes/armands-ui, lásd annak README-jét)
+[params.armandsUI.footer]
+  # a lábléc után a site saját scripts.html-je jön (közös scriptek + to-top)
+  scripts = "scripts.html"
+  [params.armandsUI.footer.credit]
+    text = "ui.copyright"
+    name = "ui.artist_name"
+    url = "https://www.facebook.com/doracsavajdart"
+[params.armandsUI.social]
+  heading = "h2"
