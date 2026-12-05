@@ -15,7 +15,7 @@
       </picture>
       {{ if .Params.viewToggle }}
       <button type="button" id="view-toggle" aria-pressed="true">
-        {{ partial "icon.html" "media-image" }} <span>{{ i18n "ui.drawing" }}</span>
+        <span class="vt-icon vt-icon--drawing">{{ partial "icon.html" "media-image" }}</span><span class="vt-icon vt-icon--3d">{{ partial "icon.html" "cube" }}</span> <span class="view-toggle__label">{{ i18n "ui.drawing" }}</span>
       </button>
       {{ end }}
     </div>

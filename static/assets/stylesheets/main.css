@@ -982,3 +982,8 @@ input[type="file"] {
   body.page-landing:not(.page-contact) .biography a.button-cta { padding-top: 6px; padding-bottom: 6px; }
 }
 .nowrap { white-space: nowrap; }
+
+/* 3D/rajz váltógomb: az ikon az állapothoz igazodik (aria-pressed=true: 3D fut, a gomb a rajzra vált). */
+.sp-landing .image #view-toggle .vt-icon { display: inline-flex; }
+.sp-landing .image #view-toggle[aria-pressed="true"] .vt-icon--3d,
+.sp-landing .image #view-toggle[aria-pressed="false"] .vt-icon--drawing { display: none; }

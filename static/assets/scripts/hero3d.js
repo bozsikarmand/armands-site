@@ -263,7 +263,7 @@
     var toggleBtn = document.getElementById('view-toggle');
     var particlesOn = true;
     if (toggleBtn) {
-      var labelSpan = toggleBtn.querySelector('span');
+      var labelSpan = toggleBtn.querySelector('.view-toggle__label');
       var labelDrawing = labelSpan ? labelSpan.textContent : 'Drawing';
       toggleBtn.addEventListener('click', function () {
         particlesOn = !particlesOn;
