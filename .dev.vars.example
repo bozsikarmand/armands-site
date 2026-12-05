@@ -1,0 +1,14 @@
+# Copy to .dev.vars for `npx wrangler dev` (never commit .dev.vars).
+# In production these are Worker secrets set in the Cloudflare dashboard.
+# Without real Zoho Mail OAuth credentials the contact form cannot send mail
+# locally: POST /api/contact returns an error, the rest of the site works.
+ZOHO_CLIENT_ID=your-zoho-client-id
+ZOHO_CLIENT_SECRET=your-zoho-client-secret
+ZOHO_REFRESH_TOKEN=your-zoho-refresh-token
+# Zoho data centre domain suffix: com (default), eu, in, com.au, ...
+ZOHO_DC=com
+# Sender (must be an address of the Zoho account) and recipient
+CONTACT_FROM=hello@example.com
+CONTACT_TO=you@example.com
+# Optional: Cloudflare Turnstile secret; when set, the captcha is enforced
+# TURNSTILE_SECRET=
