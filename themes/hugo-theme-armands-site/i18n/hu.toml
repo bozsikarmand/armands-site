@@ -8,7 +8,7 @@ tagline = "ERP-rendszereket építek Oracle <span class=\"nowrap\">APEX-ben</spa
 bio = """Szoftverfejlesztő vagyok 5+ év tapasztalattal vállalati rendszerek (ERP, MES) építésében – Oracle APEX, PL/SQL, Java és C# technológiákkal.
 Fontosnak tartom a tiszta architektúrát és a rendszerbiztonságot, nap mint nap AI-asszisztált fejlesztőeszközökkel dolgozom.
 Nézd meg az <a href=\"https://armands.cv\">önéletrajzomat</a>, a GitLab munkáimat, vagy írj bátran a <a href=\"/hu/modules/contact/\">kapcsolati oldalon</a>!"""
-gitlab_button = "GitLab-profilom"
+gitlab_button = "Tekintsd meg GitLab profilom!"
 copyright = "A rajzot készítette"
 artist_name = "Csavajda Dóra"
 contact_title = "Lépj kapcsolatba velem!"
