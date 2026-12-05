@@ -7,7 +7,6 @@
     "http://127.0.0.1:8791"
   ],
   "serveDir": "public-visual",
-  "chromiumPath": "/home/abozsik/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
   "sizes": [
     390,
     768,

@@ -203,7 +203,10 @@ if (!NO_BUILD) {
   await run(cfg.hugo, cfg.hugoArgs);
 }
 const server = await serve(join(root, cfg.serveDir));
-const browser = await chromium.launch({ executablePath: cfg.chromiumPath, args: ['--no-sandbox'] });
+const browser = await chromium.launch({
+  args: ['--no-sandbox'],
+  executablePath: process.env.CHROMIUM_PATH || cfg.chromiumPath || undefined,
+});
 const page = await browser.newPage();
 
 const base = `http://127.0.0.1:${PORT}`;

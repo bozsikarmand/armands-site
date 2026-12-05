@@ -1,0 +1,21 @@
+{
+  "name": "armands-site",
+  "private": true,
+  "description": "armands.site – personal landing site (Hugo, Cloudflare Workers)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "bash scripts/with-latest-hugo.sh hugo --gc --minify",
+    "serve": "bash scripts/with-latest-hugo.sh hugo server --port 1313",
+    "setup:browser": "playwright-core install chromium --only-shell",
+    "test:visual": "bash scripts/with-latest-hugo.sh node visual/runner.mjs",
+    "test:visual:update": "bash scripts/with-latest-hugo.sh node visual/runner.mjs --update",
+    "test:audit": "bash scripts/with-latest-hugo.sh node visual/audit.mjs",
+    "test": "npm run test:visual && npm run test:audit"
+  },
+  "devDependencies": {
+    "jpeg-js": "0.4.4",
+    "playwright-core": "1.65.2"
+  }
+}

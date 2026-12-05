@@ -1,0 +1,42 @@
+# Builds the site with the pinned Hugo (.hugo-version) and runs the visual
+# regression test and the responsive audit. Production deploys are done by
+# Cloudflare Workers Builds, not by this workflow.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Cache Hugo and Dart Sass
+        uses: actions/cache@v4
+        with:
+          path: .tools
+          key: tools-${{ runner.os }}-${{ hashFiles('.hugo-version', '.dart-sass-version') }}
+      - name: Install headless Chromium
+        run: npx playwright-core install --with-deps chromium --only-shell
+      - name: Build (production settings)
+        run: npm run build
+      - name: Visual regression test
+        run: npm run test:visual
+      - name: Responsive audit
+        run: npm run test:audit
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-actual
+          path: visual/actual/
+          if-no-files-found: ignore

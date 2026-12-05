@@ -1,9 +1,10 @@
-*:Zone.Identifier.wrangler/
+*:Zone.Identifier
+.wrangler/
 .assetsignore
 public/
 public-visual/
 node_modules/
-visual/baseline/
 visual/actual/
 .tools/
 resources/
+.dev.vars
