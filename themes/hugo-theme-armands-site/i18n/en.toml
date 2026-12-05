@@ -11,8 +11,6 @@ Check out my <a href=\"https://armands.cv\">CV</a>, have a look at my works on G
 gitlab_button = "GitLab profile"
 copyright = "Drawing is made by"
 artist_name = "Dóra Csavajda"
-projects_title = "My projects"
-projects_intro = """<a href=\"https://bar.armands.dev\">Bar Project (for Computer Graphics Course)</a>"""
 contact_title = "Get in touch!"
 contact_intro = "Send me a message with the form below &ndash; I reply soon."
 form_name = "Name"

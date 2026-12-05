@@ -11,8 +11,6 @@ Nézd meg az <a href=\"https://armands.cv\">önéletrajzomat</a>, a GitLab munk�
 gitlab_button = "GitLab-profilom"
 copyright = "A rajzot készítette"
 artist_name = "Csavajda Dóra"
-projects_title = "Projektjeim"
-projects_intro = """<a href=\"https://bar.armands.dev/\">Bar Projekt (Számítógépes Grafika kurzus)</a>"""
 contact_title = "Lépj kapcsolatba velem!"
 contact_intro = "Írj az alábbi űrlapon &ndash; hamarosan válaszolok."
 form_name = "Név"
