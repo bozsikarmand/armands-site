@@ -880,8 +880,6 @@ input[type="file"] {
     /* rövid feliratok (CV, Now) kis paddinggel 44px alá mennének szélességben */
     min-width: 44px; justify-content: center;
   }
-  /* 8 tétel + ikonok már nem férnek el a keskeny pane-ben – ikon nélkül igen */
-  .au-topbar__menu a .au-icon { display: none; }
 }
 /* a legkeskenyebb pane-sávban (viewport 1025–1180) még a szöveg is sok:
    ikon-only mód (a szöveg a DOM-ban marad, képernyőolvasóknak olvasható) */
