@@ -54,14 +54,16 @@ változtatsz, az mind az 5 oldalon érvényesül (submodule-frissítés után).
 
 ## 3. Ikonok (`.au-icon`, Iconoir 7.12)
 
-- Nem-brand ikon: Iconoir SVG, inline partial-lal
+- Minden ikon Iconoir SVG, inline partial-lal
   (`{{ partial "icon.html" "home" }}`), a réteg `.au-icon` konvenciójával
   (currentColor, 1.05em). Az SVG-k és a partial az armands-ui-ban élnek
   (`assets/icons/`, `layouts/partials/icon.html`); új ikon oda kerül, azonos
   név = azonos tartalom minden oldalon.
-- **Brand ikonok** (GitLab, Twitter, Facebook, Instagram, LinkedIn, YouTube,
-  Reddit, Keybase, Microsoft, Dribbble): az Iconoir licenc kizárja őket →
-  FontAwesome Brands (`fab`) marad. Ne kerüljön be új `fas` ikon.
+- **Márkaikonok** (2026-12-05 óta nincs Font Awesome): az Iconoir 7.12
+  márkaikonjai (`gitlab-full`, `x` – Twitter, `facebook`, `instagram`,
+  `linkedin`, `youtube`, `dribbble`, `windows` – Teams); ami az Iconoirban
+  nincs (Reddit, Keybase), az Simple Icons (CC0) SVG `fill="currentColor"`-ral.
+  Font Awesome (`fab`/`fas`, `<i class="fa…">`) NE kerüljön vissza.
 
 ## 4. CSP és erőforrások
 

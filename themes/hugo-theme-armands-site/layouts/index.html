@@ -1,11 +1,11 @@
 {{ define "main" }}
 <div class="introduction">
   <h1>{{ i18n "ui.greeting" }}</h1>
-  <span class="self-identification">{{ i18n "ui.tagline" }}</span>
+  <span class="self-identification">{{ i18n "ui.tagline" | safeHTML }}</span>
 </div>
 <div class="biography">
   <p>{{ i18n "ui.bio" | safeHTML }}</p>
-  <a class="button-cta" href="https://gitlab.com/bozsikarmand"><i class="fab fa-gitlab"></i> {{ i18n "ui.gitlab_button" }}</a>
+  <a class="button-cta" href="https://gitlab.com/bozsikarmand">{{ partial "icon.html" "gitlab-full" }} {{ i18n "ui.gitlab_button" }}</a>
 </div>
 {{ end }}
 

@@ -22,26 +22,27 @@
   weight = 40
   params.icon = "page"
 [[main]]
-  name = "ui.nav_labs"
-  url = "https://labs.armands.dev"
-  weight = 50
-  params.icon = "flask"
-[[main]]
-  name = "ui.nav_uses"
-  url = "/uses/"
-  weight = 60
-  params.icon = "tools"
-[[main]]
-  name = "ui.nav_now"
-  url = "/now/"
-  weight = 70
-  params.icon = "bell"
-[[main]]
   name = "ui.nav_contact"
   url = "/modules/contact/"
   weight = 80
   params.icon = "mail"
 
+# Laborok, Eszközeim, Most: 1280 px-en a fő menü nem fért el, ezért a láblécben.
+[[footer]]
+  name = "ui.nav_labs"
+  url = "https://labs.armands.dev"
+  weight = 1
+  params.icon = "flask"
+[[footer]]
+  name = "ui.nav_uses"
+  url = "/uses/"
+  weight = 2
+  params.icon = "tools"
+[[footer]]
+  name = "ui.nav_now"
+  url = "/now/"
+  weight = 3
+  params.icon = "bell"
 [[footer]]
   name = "ui.privacy"
   url = "/privacy-policy/"

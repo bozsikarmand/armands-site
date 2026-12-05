@@ -402,7 +402,7 @@ body.page-contact .sp-landing .content .center {
   color: var(--accent-text);
   font-family: 'Montserrat', sans-serif;
   font-size: 16px;
-  text-transform: uppercase;
+  text-transform: none; /* 2026-12-05: nem csupa nagybetű („GitLab profile”) */
   padding: 12px 76px;
   width: 100%;
   text-align: center;
@@ -761,45 +761,7 @@ input[type="file"] {
   transition: all 0.3s;
   vertical-align: middle;
 }
-[type="file"] + label.btn-upload {
-  background-color: var(--accent);
-  border-radius: 0;
-  overflow: hidden;
-  width: 100%;
-  height: 300px;
-  box-sizing: border-box;
-}
-[type="file"] + label.btn-upload span {
-  display: inline-block;
-  height: 100%;
-  -webkit-transition: all 0.3s;
-  transition: all 0.3s;
-  width: 100%;
-}
-[type="file"] + label.btn-upload::before {
-  color: var(--accent-text);
-  content: "\f382";
-  font-family: "Font Awesome 5 Free";
-  font-size: 600%;
-  height: 100%;
-  left: 0;
-  line-height: 2.6;
-  position: absolute;
-  top: -180%;
-  -webkit-transition: all 0.3s;
-  transition: all 0.3s;
-  width: 100%;
-}
-[type="file"] + label.btn-upload:hover {
-  background-color: var(--link-hover);
-}
-[type="file"] + label.btn-upload:hover span {
-  -webkit-transform: translateY(300%);
-  transform: translateY(300%);
-}
-[type="file"] + label.btn-upload:hover::before {
-  top: 0;
-}
+/* (a FontAwesome-ikonos .btn-upload sehol sem volt használva – törölve, 2026-12-05) */
 
 
 /*Country flags */
@@ -991,3 +953,32 @@ input[type="file"] {
   font-size: 0.75rem;
   letter-spacing: 1px;
 }
+
+/* ---------- Nyitóoldal: alacsony ablakban is görgetés nélkül (2026-12-05) ----------
+   Kétoszlopos nézetben a tartalom-pane 100vh magas; a hosszabb HU szöveg
+   ~945px-es ablakban túlcsordult. Ott a hero-betűméret a magassághoz is
+   igazodik, és alacsony ablakban a függőleges térközök szűkülnek.
+   A kontakt oldalnak saját, kompakt elrendezése van. */
+@media (min-width: 1025px) {
+  body.page-landing:not(.page-contact) .introduction {
+    font-size: clamp(2rem, min(1.4rem + 4.2vw, 5.5vh), 4rem);
+  }
+}
+@media (min-width: 1025px) and (max-height: 1000px) {
+  body.page-landing:not(.page-contact) .sp-landing .content .center { padding-top: 16px; padding-bottom: 16px; }
+  body.page-landing:not(.page-contact) .introduction h1 { margin-bottom: 16px; }
+  body.page-landing:not(.page-contact) .biography { padding: 12px 0; }
+  body.page-landing:not(.page-contact) .biography p { padding-bottom: 20px; }
+}
+@media (min-width: 1025px) and (max-height: 800px) {
+  body.page-landing:not(.page-contact) .introduction { font-size: clamp(1.75rem, 4.4vh, 3rem); }
+  body.page-landing:not(.page-contact) .biography p { padding-bottom: 12px; line-height: 1.5; font-size: 1.125rem; }
+  body.page-landing:not(.page-contact) .social-media-profiles .social-media-profile { margin-bottom: 8px; }
+  body.page-landing:not(.page-contact) .social-media-profiles .social-media-profile ul li,
+  body.page-landing:not(.page-contact) .footer-links .footer-link ul li { margin-bottom: 8px; }
+  /* a láblécbe került Laborok/Eszközeim/Most miatt HU-n két soros a lábléc */
+  body.page-landing:not(.page-contact) .footer-links .footer-link ul li { line-height: 1.3; }
+  body.page-landing:not(.page-contact) .biography { padding: 4px 0; }
+  body.page-landing:not(.page-contact) .biography a.button-cta { padding-top: 6px; padding-bottom: 6px; }
+}
+.nowrap { white-space: nowrap; }

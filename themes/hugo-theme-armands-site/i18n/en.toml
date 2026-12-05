@@ -7,8 +7,8 @@ greeting = "Hello, my name is Armand Viktor Bozsik"
 tagline = "I build ERP systems in Oracle APEX."
 bio = """I'm a software developer with 5+ years of experience building enterprise systems (ERP, MES) with Oracle APEX, PL/SQL, Java and C#.
 I care about clean architecture and system security, and I use AI-assisted development tools daily.
-Check out my <a href=\"https://armands.cv\">CV</a>, have a look at my works on GitLab, or just say hello via the form above."""
-gitlab_button = "Feel free to check my GitLab profile!"
+Check out my <a href=\"https://armands.cv\">CV</a>, have a look at my works on GitLab, or just say hello on the <a href=\"/en/modules/contact/\">contact page</a>."""
+gitlab_button = "GitLab profile"
 copyright = "Drawing is made by"
 artist_name = "Dóra Csavajda"
 projects_title = "My projects"
