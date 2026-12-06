@@ -79,3 +79,8 @@ Contributor notes for the whole armands ecosystem (in Hungarian) are in
 The icons and the Montserrat/Lora fonts are shipped by the
 [armands-ui](https://gitlab.com/bozsikarmand/armands-ui) submodule, which
 carries their licence texts. The portrait drawing is by Dóra Csavajda.
+
+## Licence
+
+- **Code** (layouts, styles, scripts, configuration): MIT, see [LICENSE](LICENSE).
+- **Content** (texts under `content/`, photos, drawings, other media): all rights reserved by the respective authors; not covered by the MIT licence.

@@ -14,6 +14,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 
 # armands-ui közös nav/lábléc/social (themes/armands-ui, lásd annak README-jét)
 [params.armandsUI.footer]
+  license = "https://github.com/bozsikarmand/armands-site/blob/master/LICENSE"
   # a lábléc után a site saját scripts.html-je jön (közös scriptek + to-top)
   scripts = "scripts.html"
   [params.armandsUI.footer.credit]
