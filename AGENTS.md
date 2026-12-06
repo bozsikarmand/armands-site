@@ -30,7 +30,7 @@ változtatsz, az mind az 5 oldalon érvényesül (submodule-frissítés után).
 - **Közös nav/lábléc** (dev/labs/site): menüpontok a `config/_default/menus.toml`
   `[[main]]`/`[[footer]]` bejegyzéseiből (`name` = i18n kulcs, `url` "/…" →
   nyelvi előtag, `params.icon` = Iconoir), egyebek a
-  `[params.armandsUI]` alatt (`brand`, `markActive`, `footer.wrap/owner/credit/scripts`,
+  `[params.armandsUI]` alatt (`brand`, `markActive`, `footer.wrap/owner/credit/license/scripts`,
   `social.heading`). Oldal-specifikus markup helyett paramétert vegyél fel az
   armands-ui partialjaiba.
 - **Szerződés**: a réteg definiálja a szerkezeti tokeneket (távolság, radius,
@@ -113,3 +113,19 @@ méretenként (390/768/1280/1920) és témánként (dark/monolight). A baseline 
 - Ellenőrzés: `node visual/runner.mjs`.
 - A futtató a PATH-on lévő Hugót (`hugo`) és a helyi Chromiumot használja
   (a config `chromiumPath`-ja); CI-ban a `CHROMIUM_PATH` env-felülírható.
+
+## 8. Licenc, név, cím
+
+- **Licenc** (site/dev/labs, nyilvános repók): `LICENSE` = a kód MIT, a
+  tartalom (szöveg, kép) minden jog fenntartva; a README „Licence” szakasza
+  ugyanezt mondja. A láblécsor a `[params.armandsUI.footer] license` (a
+  `LICENSE` fájl URL-je) megadásakor jelenik meg: „Tartalom: minden jog
+  fenntartva · Kód: MIT” (i18n: `ui.rights_content`, `ui.rights_code`).
+- **Blog**: a repó privát; a lábléc szövege a blog configjában
+  (`copyright`, nyelvenként) – „… · Tartalom: minden jog fenntartva”.
+- **Névsorrend**: magyar nyelven mindenhol „Bozsik Armand Viktor”, angolul
+  „Armand Viktor Bozsik”. Nyelvi felülírás: `[hu.params.armandsUI.footer] owner`
+  (a nyelvi params a globálissal mélyen összefésülődik); meta/JSON-LD-ben is a
+  nyelvnek megfelelő alak kerüljön.
+- **Kezdőlap címe**: a `content/<nyelv>/_index.md` `title`-je (blog: „Armand's
+  Blog” / „Armand blogja”); ha hiányzik, a témák a `.Site.Title`-re esnek vissza.

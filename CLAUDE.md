@@ -15,3 +15,4 @@ Hugo personal landing site for armands.site (EN default, in subdir), deployed as
 - CSP `script-src 'self'`: no inline JS. Width `100%`, never `100vw` (see `.sp-landing`).
 - Keep third-party attributions in README/LICENSES.md when adding libraries.
 - Shared ecosystem rules (armands-ui design layer, responsiveness, icons, CSP, visual tests) are in AGENTS.md (Hungarian); read it before UI changes.
+- Licence: code MIT, content all rights reserved (`LICENSE`); footer licence line via `[params.armandsUI.footer] license`. Hungarian name order: "Bozsik Armand Viktor" (`[hu.params.armandsUI.footer] owner`).
