@@ -7,7 +7,7 @@
 # GitHub release (the original behaviour of this script).
 #
 # Cloudflare Workers Builds build command:
-#   bash scripts/with-latest-hugo.sh hugo --gc --minify
+#   bash scripts/with-latest-hugo.sh hugo
 # Local use (via package.json):  npm run build / npm run serve / npm test
 set -euo pipefail
 T="${TOOLS_DIR:-$PWD/.tools}"; mkdir -p "$T"

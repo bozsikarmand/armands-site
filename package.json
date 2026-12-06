@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "bash scripts/with-latest-hugo.sh hugo --gc --minify",
+    "build": "bash scripts/with-latest-hugo.sh hugo",
     "serve": "bash scripts/with-latest-hugo.sh hugo server --port 1313",
     "setup:browser": "playwright-core install chromium --only-shell",
     "test:visual": "bash scripts/with-latest-hugo.sh node visual/runner.mjs",

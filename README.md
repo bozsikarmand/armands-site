@@ -49,7 +49,7 @@ npm test                    # visual regression + responsive audit
   `npm run build && npx wrangler dev`; without real credentials the endpoint
   returns an error.
 - **Deploy:** Cloudflare Workers Builds, triggered by pushes to the GitLab
-  repository. Build command: `bash scripts/with-latest-hugo.sh hugo --gc --minify`,
+  repository. Build command: `bash scripts/with-latest-hugo.sh hugo`,
   then `wrangler deploy` with [`wrangler.toml`](wrangler.toml) (assets from
   `public/`). The root redirect to `/en/` is `static/_redirects`.
 

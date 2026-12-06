@@ -27,7 +27,7 @@ jobs:
           key: tools-${{ runner.os }}-${{ hashFiles('.hugo-version', '.dart-sass-version') }}
       - name: Install headless Chromium
         run: npx playwright-core install --with-deps chromium --only-shell
-      - name: Build (production settings)
+      - name: Build (same command as the Cloudflare build)
         run: npm run build
       - name: Visual regression test
         run: npm run test:visual
