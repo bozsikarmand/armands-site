@@ -1,3 +1,5 @@
+**English** · [Magyar](README.hu.md)
+
 # armands.site
 
 Personal landing site of Armand Viktor Bozsik: <https://armands.site>.
@@ -5,6 +7,34 @@ Static [Hugo](https://gohugo.io) site (English default, Hungarian second),
 served by a Cloudflare Worker with static assets. The Worker (`worker.js`) adds
 the contact-form endpoint (`POST /api/contact`, sent through the Zoho Mail API)
 and the language-aware 404 page.
+
+**Status:** active. The repository dates back to 2019; the current Hugo and
+Cloudflare Workers version was built in 2026.
+
+It is one of five Hugo sites in the armands ecosystem (armands.site,
+armands.dev, armands.cv, armands.blog, armands-labs). They share their design
+layer, scripts, icons and navigation through the
+[armands-ui](https://gitlab.com/bozsikarmand/armands-ui) component, so a change
+there applies to every site.
+
+## Features
+
+- **Landing page** with a short bio and links to the blog, the project journal
+  and the CV.
+- **3D hero:** the portrait drawing is rendered as a particle cloud with
+  three.js (`static/assets/scripts/hero3d.js`). three.js is self-hosted and
+  loaded with a dynamic `import()`, so it does not block the first render. A
+  toggle switches between the drawing and the 3D view. With
+  `prefers-reduced-motion`, without WebGL or on an image error the original
+  image is shown.
+- **Pages** (EN/HU): Contact, Now, Uses, Privacy Policy, Cookie Policy and a
+  confirmation page after sending a message.
+- **Contact form:** posted to `/api/contact` and sent through the Zoho Mail
+  API by the Worker. Cloudflare Turnstile is enforced when its secret is set.
+- **Dark and light theme**, language switch, and a branded 404 page whose
+  language follows the `Accept-Language` header.
+- **Security headers** (HSTS, CSP, `X-Frame-Options` and others) in
+  [`static/_headers`](static/_headers).
 
 ## Quick start for reviewers
 
@@ -39,6 +69,9 @@ npm test                    # visual regression + responsive audit
   The baselines were recorded with the pinned Hugo and Playwright's headless
   Chromium on Linux; other OSes or browsers may render fonts slightly
   differently. `CHROMIUM_PATH=/path/to/chrome` overrides the browser.
+- **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the
+  same build, the visual test and the audit on every push and pull request,
+  and uploads the screenshots on failure. It does not deploy.
 
 ### What only works on Cloudflare
 
@@ -53,6 +86,19 @@ npm test                    # visual regression + responsive audit
   then `wrangler deploy` with [`wrangler.toml`](wrangler.toml) (assets from
   `public/`). The root redirect to `/en/` is `static/_redirects`.
 
+## Configuration
+
+Worker variables (names only; see [`.dev.vars.example`](.dev.vars.example)):
+
+| Variable | Purpose |
+|---|---|
+| `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN` | Zoho Mail OAuth credentials |
+| `ZOHO_DC` | Zoho data centre domain suffix (default `com`) |
+| `CONTACT_FROM`, `CONTACT_TO` | sender and recipient of contact messages |
+| `TURNSTILE_SECRET` | optional; when set, the Turnstile check is enforced |
+
+In production these are Worker secrets; `.dev.vars` is git-ignored.
+
 ## Structure
 
 | Path | Contents |
@@ -61,10 +107,11 @@ npm test                    # visual regression + responsive audit
 | `content/` | pages (EN/HU) |
 | `themes/hugo-theme-armands-site/` | site layouts and i18n |
 | `themes/armands-ui/` | shared UI component (git submodule, [armands-ui](https://gitlab.com/bozsikarmand/armands-ui)) |
-| `static/` | site-specific CSS, JS and images |
+| `static/` | site-specific CSS, JS and images, `_headers`, `_redirects` |
 | `worker.js`, `wrangler.toml` | Cloudflare Worker |
 | `visual/` | visual regression runner, responsive audit, baselines |
 | `scripts/with-latest-hugo.sh` | pinned Hugo + Dart Sass download and wrapper |
+| `licenses/`, `LICENSES.md` | third-party licence texts |
 
 Contributor notes for the whole armands ecosystem (in Hungarian) are in
 [AGENTS.md](AGENTS.md).
@@ -78,9 +125,14 @@ Contributor notes for the whole armands ecosystem (in Hungarian) are in
 
 The icons and the Montserrat/Lora fonts are shipped by the
 [armands-ui](https://gitlab.com/bozsikarmand/armands-ui) submodule, which
-carries their licence texts. The portrait drawing is by Dóra Csavajda.
+carries their licence texts. three.js is self-hosted under
+`static/assets/scripts/vendor/`. The portrait drawing is by Dóra Csavajda.
 
 ## Licence
 
 - **Code** (layouts, styles, scripts, configuration): MIT, see [LICENSE](LICENSE).
 - **Content** (texts under `content/`, photos, drawings, other media): all rights reserved by the respective authors; not covered by the MIT licence.
+
+## Author
+
+Armand Viktor Bozsik – <https://armands.site>
