@@ -9,7 +9,7 @@ Last updated November 2026.
 
 ## Current focus
 
-- **Késésfigyelő v3**: my Budapest transit delay tracker, now
+- **Budapest Transit Delays v3**: my real-time delay tracker, now
   Cloudflare-native on the free tier. Phases 1–3 done (collector, sliced
   parse chain, static GTFS resolver at 99.8%); phase 4 brings the full
   Astro + MDX frontend.
