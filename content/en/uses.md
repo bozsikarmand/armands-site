@@ -32,22 +32,22 @@ The tools behind the projects, inspired by
 
 ## Homelab
 
-- **Proxmox VE 8+**: VM platform, API-tokennel kezelve
-- **OpenTofu / Terraform**: minden infrastruktúra kód mint
-  `cloud-init-*` + `provisioner-*` modulok (Argo CD, Keycloak, OpenBao,
+- **Proxmox VE 8+**: VM platform, managed through API tokens
+- **OpenTofu / Terraform**: all infrastructure as code, as
+  `cloud-init-*` + `provisioner-*` modules (Argo CD, Keycloak, OpenBao,
   PostgreSQL HA, PowerDNS, Redis, step-ca, WireGuard, Prometheus,
   GitLab CE + runner, Ceph RGW…)
-- **Homelab Orchestrator**: saját web UI VM-/szolgáltatás- és
-  secret-kezeléshez, Cloudflare DNS/tunnel integrációval
-- **Cloudflare Tunnels + Access**: publikus kifutás nulla nyitott
-  porttal
+- **Homelab Orchestrator**: my own web UI for managing VMs, services and
+  secrets, with Cloudflare DNS/tunnel integration
+- **Cloudflare Tunnels + Access**: public exposure with zero open
+  ports
 
 ## Services
 
 - **Cloudflare**: DNS, Workers, D1, KV, R2, Pages; the whole portfolio
   runs on the free tier
-- **GitLab CE**: self-hosted a homelabban (Terraform-modul kész,
-  migráció folyamatban) + gitlab.com a kanonikus tárhely
+- **GitLab CE**: self-hosted in the homelab (Terraform module done,
+  migration in progress) + gitlab.com as the canonical host
 - **GitHub**: mirror of every repo
 - **Zoho Mail**: behind the contact forms (via Cloudflare Worker)
 - **Netlify**: legacy builds (blog mirror)
